@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>OCULIX AI</title>
+
+<style>
+
+*{
+box-sizing:border-box;
+}
+
+
+body{
+
+margin:0;
+
+font-family:
+"Segoe UI",
+Arial;
+
+background:
+linear-gradient(
+135deg,
+#e8f7ff,
+#ffffff,
+#dff6ff
+);
+
+color:#123047;
+
+padding:30px;
+
+}
+
+
+
+.container{
+
+max-width:1200px;
+
+margin:auto;
+
+}
+
+
+
+.header{
+
+text-align:center;
+
+padding:40px;
+
+}
+
+
+
+.logo{
+
+font-size:55px;
+
+font-weight:800;
+
+color:#0077b6;
+
+}
+
+
+
+.subtitle{
+
+font-size:22px;
+
+color:#3a6073;
+
+}
+
+
+
+.workflow{
+
+display:flex;
+
+justify-content:center;
+
+gap:20px;
+
+flex-wrap:wrap;
+
+margin-top:25px;
+
+}
+
+
+
+.step{
+
+background:white;
+
+padding:15px 25px;
+
+border-radius:30px;
+
+box-shadow:
+0 8px 20px rgba(0,0,0,0.08);
+
+color:#0077b6;
+
+font-weight:bold;
+
+}
+
+
+
+
+.upload-card{
+
+background:
+rgba(255,255,255,0.8);
+
+backdrop-filter:blur(10px);
+
+padding:35px;
+
+border-radius:25px;
+
+text-align:center;
+
+box-shadow:
+0 15px 40px rgba(0,0,0,0.1);
+
+}
+
+
+
+input{
+
+padding:12px;
+
+}
+
+
+
+button{
+
+background:
+linear-gradient(
+90deg,
+#0077b6,
+#00b4d8
+);
+
+color:white;
+
+border:none;
+
+padding:15px 35px;
+
+border-radius:30px;
+
+font-size:17px;
+
+cursor:pointer;
+
+}
+
+
+
+.card{
+
+background:
+rgba(255,255,255,0.85);
+
+backdrop-filter:blur(10px);
+
+padding:25px;
+
+border-radius:25px;
+
+margin-top:25px;
+
+box-shadow:
+0 10px 35px rgba(0,0,0,0.08);
+
+}
+
+
+
+.title{
+
+color:#0077b6;
+
+}
+
+
+
+.prediction{
+
+text-align:center;
+
+}
+
+
+
+.confidence-bar{
+
+height:18px;
+
+background:#dceef7;
+
+border-radius:20px;
+
+overflow:hidden;
+
+margin-top:15px;
+
+}
+
+
+
+.confidence-fill{
+
+height:100%;
+
+background:
+linear-gradient(
+90deg,
+#00b4d8,
+#0077b6
+);
+
+}
+
+
+
+.images{
+
+display:flex;
+
+gap:30px;
+
+justify-content:center;
+
+flex-wrap:wrap;
+
+}
+
+
+
+.image-box{
+
+text-align:center;
+
+}
+
+
+
+.image-box img{
+
+width:430px;
+
+max-width:100%;
+
+border-radius:20px;
+
+border:3px solid #d8edf7;
+
+}
+
+
+
+.grid{
+
+display:grid;
+
+grid-template-columns:
+repeat(
+auto-fit,
+minmax(320px,1fr)
+);
+
+gap:25px;
+
+}
+
+
+
+.icon{
+
+font-size:30px;
+
+}
+
+
+
+.xai{
+
+border-left:
+6px solid #00b4d8;
+
+}
+
+
+
+.disclaimer{
+
+background:#fff4cc;
+
+padding:20px;
+
+border-radius:20px;
+
+margin-top:25px;
+
+}
+
+
+
+.footer{
+
+text-align:center;
+
+margin-top:40px;
+
+color:#577;
+
+}
+
+
+</style>
+
+</head>
+
+
+
+<body>
+
+
+<div class="container">
+
+
+
+<div class="header">
+
+
+<div class="logo">
+🩺 OCULIX
+</div>
+
+
+<div class="subtitle">
+Explainable AI Diabetic Retinopathy Screening Ecosystem
+</div>
+
+
+<div class="workflow">
+
+<div class="step">
+1. Upload
+</div>
+
+<div class="step">
+2. Analyze
+</div>
+
+<div class="step">
+3. Explain
+</div>
+
+<div class="step">
+4. Guide
+</div>
+
+</div>
+
+
+</div>
+
+
+
+
+<div class="upload-card">
+
+
+<h2>
+Upload Retinal Fundus Image
+</h2>
+
+
+<form action="/predict" method="post" enctype="multipart/form-data">
+
+
+<input 
+type="file"
+name="image"
+required
+>
+
+
+<br><br>
+
+
+<button>
+Start AI Screening
+</button>
+
+
+</form>
+
+
+</div>
+
+
+
+
+
+{% if result %}
+
+
+
+
+<div class="card prediction">
+
+
+<h2 class="title">
+AI Assessment
+</h2>
+
+
+<h1>
+{{result.class}}
+</h1>
+
+
+<h3>
+Confidence:
+{{result.confidence}}%
+</h3>
+
+
+
+<div class="confidence-bar">
+
+<div 
+class="confidence-fill"
+style="width:{{result.confidence}}%"
+>
+
+</div>
+
+</div>
+
+
+</div>
+
+
+
+
+
+
+<div class="card">
+
+
+<h2 class="title">
+Visual Explanation
+</h2>
+
+
+<div class="images">
+
+
+<div class="image-box">
+
+
+<h3>
+Original Fundus
+</h3>
+
+
+<img src="/static/uploads/{{image}}">
+
+
+</div>
+
+
+
+
+<div class="image-box">
+
+
+<h3>
+Grad-CAM AI Focus
+</h3>
+
+
+<img src="/static/{{result.heatmap}}">
+
+
+</div>
+
+
+</div>
+
+
+</div>
+
+
+
+
+
+
+
+<div class="grid">
+
+
+
+<div class="card">
+
+<h2 class="title">
+🧠 Why did this happen?
+</h2>
+
+
+<p>
+{{result.why}}
+</p>
+
+
+</div>
+
+
+
+
+<div class="card">
+
+<h2 class="title">
+⚠️ Risk Factors
+</h2>
+
+
+<p>
+{{result.risk}}
+</p>
+
+
+</div>
+
+
+
+
+<div class="card">
+
+<h2 class="title">
+✅ Recommended Measures
+</h2>
+
+
+<p style="white-space:pre-line;">
+{{result.action}}
+</p>
+
+
+</div>
+
+
+
+
+<div class="card">
+
+<h2 class="title">
+📅 Follow-up Schedule
+</h2>
+
+
+<h3>
+{{result.checkup}}
+</h3>
+
+
+</div>
+
+
+
+</div>
+
+
+
+
+
+<div class="card xai">
+
+
+<h2 class="title">
+Explainable AI (XAI)
+</h2>
+
+
+<p>
+{{result.xai}}
+</p>
+
+
+</div>
+
+
+
+
+
+<div class="disclaimer">
+
+<b>
+Medical Disclaimer:
+</b>
+
+<br><br>
+
+OCULIX is an AI-assisted screening system designed to support early detection. It does not replace diagnosis by qualified ophthalmologists.
+
+</div>
+
+
+
+{% endif %}
+
+
+
+
+<div class="footer">
+
+OCULIX Healthcare AI Ecosystem
+
+</div>
+
+
+</div>
+
+
+</body>
+
+</html>
